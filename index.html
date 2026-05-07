@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Night_IndiGo | Aesthetic Analysis</title>
+    <style>
+        :root {
+            --midnight: #080710;
+            --indigo: #4B0082;
+            --electric: #7F00FF;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--midnight);
+            color: white;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Grainy Texture Overlay */
+        .grain {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0.04;
+            pointer-events: none;
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/7/76/1k_Noisy_Texture.png');
+        }
+
+        /* App Container */
+        .app-card {
+            width: 90%;
+            max-width: 400px;
+            height: 650px;
+            background: linear-gradient(135deg, rgba(75, 0, 130, 0.2), rgba(8, 7, 16, 0.9));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(127, 0, 255, 0.3);
+            border-radius: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 30px;
+            color: var(--electric);
+            text-shadow: 0 0 10px var(--electric);
+        }
+
+        /* Scanner Area */
+        .viewfinder {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 2px solid var(--electric);
+            margin: 40px 0;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(127, 0, 255, 0.05);
+            box-shadow: inset 0 0 20px var(--indigo);
+        }
+
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: var(--electric);
+            box-shadow: 0 0 15px var(--electric);
+            top: 0;
+            animation: moveScan 3s infinite ease-in-out;
+            display: none;
+        }
+
+        @keyframes moveScan {
+            0% { top: 0%; }
+            50% { top: 100%; }
+            100% { top: 0%; }
+        }
+
+        /* Results (Hidden initially) */
+        .results {
+            display: none;
+            width: 100%;
+            animation: fadeIn 1s forwards;
+        }
+
+        .color-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 5px;
+            border: 2px solid white;
+        }
+
+        button {
+            background: var(--electric);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+            box-shadow: 0 0 15px var(--indigo);
+        }
+
+        button:hover { transform: scale(1.05); box-shadow: 0 0 25px var(--electric); }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<div class="app-card">
+    <h1>Night_IndiGo</h1>
+    
+    <div class="viewfinder" id="viewfinder">
+        <div class="scan-line" id="scanLine"></div>
+        <span id="statusText">READY TO ANALYZE</span>
+    </div>
+
+    <div id="ui-initial">
+        <p style="font-size: 0.8rem; color: #aaa;">Targeting: Face Geometry & Color Undertone</p>
+        <button onclick="startAnalysis()">START SCAN</button>
+    </div>
+
+    <div class="results" id="results">
+        <h3>Analysis Complete</h3>
+        <p>Face: <strong>Symmetrical Oval</strong></p>
+        <p>Aura: <span style="color: var(--electric);">Electric Winter</span></p>
+        <div id="palette">
+            <div class="color-dot" style="background: #0D0B21;"></div>
+            <div class="color-dot" style="background: #4B0082;"></div>
+            <div class="color-dot" style="background: #E0B0FF;"></div>
+        </div>
+        <button onclick="location.reload()" style="background: transparent; border: 1px solid white;">RESCAN</button>
+    </div>
+</div>
+
+<script>
+    function startAnalysis() {
+        document.getElementById('ui-initial').style.display = 'none';
+        document.getElementById('statusText').innerText = 'ANALYZING...';
+        document.getElementById('scanLine').style.display = 'block';
+
+        // Simulate AI Processing
+        setTimeout(() => {
+            document.getElementById('viewfinder').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+        }, 4000);
+    }
+</script>
+
+</body>
+</html>
